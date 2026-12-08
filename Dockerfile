@@ -21,18 +21,18 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 #
-FROM alpine:3.24.4 AS build-env
+FROM alpine:3.25.0 AS build-env
 
 RUN apk --no-cache add \
-      bash=5.3.9-r1 \
-      cmake=4.2.3-r0 \
-      gcc=15.2.0-r5\
-      g++=15.2.0-r5 \
-      git=2.54.1-r0 \
+      bash=5.3.9-r2 \
+      cmake=4.3.4-r0 \
+      gcc=15.2.0-r9\
+      g++=15.2.0-r9 \
+      git=2.56.1-r0 \
       make=4.4.1-r4  \
-      python3=3.14.10-r2 \
+      python3=3.14.10-r1 \
       patch=2.8.1-r0 \
-      linux-headers=7.0.0-r1 && \
+      linux-headers=7.2.1-r0 && \
     mkdir /install
 
 ARG BUILD_TYPE=Debug
@@ -45,9 +45,9 @@ RUN cmake /src/Sample-Server/.github/ \
       -DCMAKE_INSTALL_PREFIX:PATH=/install /build && \
     cmake --build . --parallel "$(nproc)"
 
-FROM alpine:3.24.4 AS runtime
+FROM alpine:3.25.0 AS runtime
 RUN apk --no-cache add \
-      libstdc++=15.2.0-r5
+      libstdc++=15.2.0-r9
 COPY --from=build-env /install/bin /app
 COPY ./configuration.docker.json /configuration.json
 

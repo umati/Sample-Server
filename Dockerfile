@@ -30,7 +30,7 @@ RUN apk --no-cache add \
       g++=15.2.0-r9 \
       git=2.56.1-r0 \
       make=4.4.1-r4  \
-      python3=3.14.10-r1 \
+      python3=3.14.11-r0 \
       patch=2.8.1-r0 \
       linux-headers=7.2.1-r0 && \
     mkdir /install

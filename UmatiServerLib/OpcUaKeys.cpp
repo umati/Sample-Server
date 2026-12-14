@@ -152,7 +152,7 @@ void OpcUaKeys::GenerateKeys() {
     UA_STRING_STATIC("L=Frankfurt/Main")};
 
   UA_UInt32 lenSubject = 4;
-  UA_String subjectAltName[2] = {UA_STRING_STATIC("DNS:localhost"), UA_STRING_STATIC("URI:urn:umatiSampleServer")};
+  UA_String subjectAltName[2] = {UA_STRING_STATIC("DNS:localhost"), UA_STRING_STATIC("URI:urn:UmatiSampleServer")};
   UA_UInt32 lenSubjectAltName = 2;
   UA_KeyValueMap* kvm = UA_KeyValueMap_new();
   UA_UInt16 expiresIn = 366;
